@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Discordはじめてガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column like a printed handout; each STEP is a numbered block with a phone mock showing exactly what to tap. */
+:root {
+  --bg: #f3f7fc;
+  --paper: #ffffff;
+  --ink: #142235;
+  --muted: #4b5d74;
+  --line: #d3deec;
+  --blue: #1f5fc4;
+  --blue-soft: #e3edfb;
+  --discord: #5865f2;
+  --tap: #f2a61a;
+  --warn-bg: #fff3e0;
+  --warn-ink: #8a4b00;
+  --ok: #1d8a4e;
+  --phone: #2b2d31;
+  --phone-2: #1e1f22;
+  --phone-ink: #f2f3f5;
+  --font-head: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1722; --paper: #17212f; --ink: #e9eff7; --muted: #a9b8cb; --line: #2a3a50;
+    --blue: #7fb0ff; --blue-soft: #1b2b44; --tap: #ffb938; --warn-bg: #3a2a12; --warn-ink: #ffd08a; --ok: #5fd394;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1722; --paper: #17212f; --ink: #e9eff7; --muted: #a9b8cb; --line: #2a3a50;
+  --blue: #7fb0ff; --blue-soft: #1b2b44; --tap: #ffb938; --warn-bg: #3a2a12; --warn-ink: #ffd08a; --ok: #5fd394;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 19px; line-height: 1.85;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px;
+}
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.4; margin: 0; }
+p { margin: 0; }
+strong { color: var(--blue); }
+a { color: var(--blue); }
+
+header { display: grid; gap: 14px; padding-block: 8px 4px; }
+.kicker { font-weight: 700; color: var(--blue); letter-spacing: .06em; font-size: 16px; }
+h1 { font-size: clamp(30px, 7vw, 42px); font-weight: 900; }
+.lead { font-size: 20px; color: var(--muted); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px; display: grid; gap: 14px; }
+.card h2 { font-size: 24px; }
+
+.can { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.can li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+.can .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-weight: 900; font-family: var(--font-head); }
+
+.need { display: flex; flex-wrap: wrap; gap: 10px; }
+.need span { background: var(--blue-soft); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+
+.step { display: grid; gap: 16px; }
+.step-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.num { font-family: var(--font-head); font-weight: 900; background: var(--blue); color: var(--paper); border-radius: 14px; padding: 4px 14px; font-size: 18px; white-space: nowrap; }
+.step-head h2 { font-size: 26px; }
+.do { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.do li::marker { color: var(--blue); font-weight: 700; }
+.note { color: var(--muted); font-size: 17px; }
+
+/* phone mock */
+.phone { width: min(280px, 100%); margin: 4px auto 0; background: var(--phone-2); border-radius: 30px; padding: 12px; box-shadow: 0 10px 30px rgba(20,34,53,.18); }
+.screen { background: var(--phone); border-radius: 20px; padding: 16px 14px; color: var(--phone-ink); font-size: 15px; line-height: 1.6; display: grid; gap: 10px; min-height: 250px; align-content: start; }
+.scr-title { font-weight: 700; font-size: 16px; text-align: center; }
+.fake-input { background: var(--phone-2); border-radius: 8px; padding: 8px 10px; color: #b5bac1; }
+.fake-btn { background: var(--discord); color: #fff; border-radius: 8px; padding: 9px; text-align: center; font-weight: 700; }
+.fake-btn.ghost { background: transparent; border: 1px solid #4e5058; color: var(--phone-ink); }
+.tap { outline: 3px solid var(--tap); outline-offset: 3px; position: relative; }
+.tap::after { content: "ここを押す"; position: absolute; right: -6px; top: -30px; background: var(--tap); color: #1a1100; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.store-row { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; background: var(--phone-2); border-radius: 12px; padding: 10px; }
+.app-ic { width: 48px; height: 48px; border-radius: 12px; background: var(--discord); display: grid; place-items: center; }
+.get { background: #3b82f6; color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; }
+.side { display: grid; gap: 4px; }
+.side .cat { color: #949ba4; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.side .ch { padding: 3px 8px; border-radius: 6px; color: #b5bac1; }
+.side .ch.on { background: #404249; color: #fff; }
+.srv { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.srv .ic-big { width: 64px; height: 64px; border-radius: 20px; background: #fff; display: grid; place-items: center; font-size: 30px; }
+
+/* invite */
+.invite { display: grid; gap: 12px; }
+.join { display: block; text-align: center; background: var(--discord); color: #fff; text-decoration: none; font-weight: 900; font-family: var(--font-head); font-size: 22px; border-radius: 16px; padding: 18px 16px; }
+.join:focus-visible, .copy:focus-visible { outline: 3px solid var(--tap); outline-offset: 3px; }
+.linkbox { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: var(--blue-soft); border-radius: 12px; padding: 10px 12px; }
+.linkbox code { font-size: 18px; font-weight: 700; word-break: break-all; user-select: all; min-width: 0; }
+.copy { font: inherit; font-size: 16px; font-weight: 700; border: 0; border-radius: 10px; padding: 8px 14px; background: var(--blue); color: var(--paper); cursor: pointer; }
+
+/* rooms table */
+.rooms { display: grid; gap: 10px; }
+.room { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.room:last-child { border-bottom: 0; }
+.room b { font-weight: 700; min-width: 0; }
+.room span { color: var(--muted); min-width: 0; }
+
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
+.warn h2 { font-size: 24px; }
+
+details { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+details + details { margin-top: 10px; }
+summary { font-weight: 700; cursor: pointer; }
+details p { margin-top: 10px; color: var(--muted); }
+
+footer { text-align: center; color: var(--muted); font-size: 16px; }
+
+@media (max-width: 480px) {
+  body { font-size: 18px; }
+  .room { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">りょう塾 ／ はじめての方へ</div>
+  <h1>Discord（ディスコード）<br>はじめてガイド</h1>
+  <p class="lead">スマホで5分ほどです。上から順番にやれば大丈夫です。</p>
+</header>
+
+<section class="card">
+  <h2>Discordでできること</h2>
+  <ul class="can">
+    <li><span class="ic">1</span><p>毎朝10時に、<strong>仮想通貨ニュース</strong>が届きます</p></li>
+    <li><span class="ic">2</span><p>ロレックス・ポケカなど、<strong>資産になる無料の抽選情報</strong>が項目ごとに届きます</p></li>
+    <li><span class="ic">3</span><p>説明会やイベントの<strong>お知らせ</strong>が届きます</p></li>
+    <li><span class="ic">4</span><p>人に見られずに、<strong>りょうに個別で相談</strong>できます</p></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>用意するもの</h2>
+  <div class="need"><span>スマホ</span><span>メールアドレス</span><span>新しく決めるパスワード</span></div>
+  <p class="note">お金は一切かかりません。本名を出す必要もありません。</p>
+</section>
+
+<!-- STEP 1 -->
+<section class="card step">
+  <div class="step-head"><span class="num">STEP 1</span><h2>アプリを入れる</h2></div>
+  <ol class="do">
+    <li>iPhoneの方は「App Store」、Androidの方は「Google Play」を開きます</li>
+    <li>検索に <strong>Discord</strong> と入れます</li>
+    <li>青いアイコンのアプリを「入手」（インストール）します</li>
+  </ol>
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div class="fake-input">🔍 Discord</div>
+    <div class="store-row">
+      <div class="app-ic"><svg width="30" height="22" viewBox="0 0 30 22"><rect x="2" y="3" width="26" height="16" rx="8" fill="#fff"/><circle cx="10.5" cy="11" r="2.4" fill="#5865f2"/><circle cx="19.5" cy="11" r="2.4" fill="#5865f2"/></svg></div>
+      <div><b>Discord</b><br><span style="color:#949ba4;font-size:13px">トーク・チャット</span></div>
+      <span class="get tap">入手</span>
+    </div>
+  </div></div>
+  <p class="note">直接ひらく：<a href="https://apps.apple.com/jp/app/discord/id985746746" target="_blank" rel="noopener">iPhoneの方</a> ／ <a href="https://play.google.com/store/apps/details?id=com.discord" target="_blank" rel="noopener">Androidの方</a></p>
+</section>
+
+<!-- STEP 2 -->
+<section class="card step">
+  <div class="step-head"><span class="num">STEP 2</span><h2>アカウントを作る</h2></div>
+  <ol class="do">
+    <li>アプリを開いて <strong>「登録」</strong> を押します</li>
+    <li>メールアドレス（または電話番号）を入れます</li>
+    <li><strong>表示名</strong>を決めます。ニックネームで大丈夫です（例：たろう）</li>
+    <li><strong>ユーザー名</strong>を決めます。英語と数字だけです（例：taro1975）</li>
+    <li>パスワードと生年月日を入れて、進みます</li>
+    <li>Discordから届いたメールを開き、<strong>「メールアドレスを認証」</strong>を押します</li>
+  </ol>
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div class="scr-title">Discordへようこそ</div>
+    <div class="fake-btn tap">登録</div>
+    <div class="fake-btn ghost">ログイン</div>
+  </div></div>
+  <p class="note">メールが見つからないときは、「迷惑メール」のフォルダも見てください。</p>
+</section>
+
+<!-- STEP 3 -->
+<section class="card step">
+  <div class="step-head"><span class="num">STEP 3</span><h2>りょう塾に入る</h2></div>
+  <p>アカウントができたら、下の青いボタンを押してください。Discordが開いたら <strong>「参加する」</strong>（または「招待を受ける」）を押します。</p>
+  <div class="invite">
+    <a class="join" href="https://discord.gg/JhAtG3WSmy" target="_blank" rel="noopener">りょう塾に参加する</a>
+    <div class="linkbox">
+      <code id="invite-url">https://discord.gg/JhAtG3WSmy</code>
+      <button class="copy" id="copy-btn" type="button">コピー</button>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="screen srv">
+    <div class="ic-big">🐸</div>
+    <div style="color:#b5bac1;font-size:13px">招待されました</div>
+    <b>りょう塾</b>
+    <div class="fake-btn tap" style="width:100%">参加する</div>
+  </div></div>
+  <p class="note">かえるのアイコンが目印です。</p>
+</section>
+
+<!-- STEP 4 -->
+<section class="card step">
+  <div class="step-head"><span class="num">STEP 4</span><h2>部屋の見かた</h2></div>
+  <p>Discordの中は、話題ごとに<strong>「部屋」</strong>に分かれています。部屋の一覧は、<strong>画面を右にスライド</strong>すると出てきます。</p>
+  <div class="phone" aria-hidden="true"><div class="screen side">
+    <b style="font-size:14px">りょう塾</b>
+    <div class="cat">📌 はじめに</div>
+    <div class="ch on"># はじめにお読みください</div>
+    <div class="ch"># お知らせ</div>
+    <div class="cat">📰 毎日のニュース</div>
+    <div class="ch"># 毎朝の仮想通貨ニュース</div>
+    <div class="cat">📅 勉強会・説明会</div>
+    <div class="ch"># 開催スケジュール</div>
+  </div></div>
+  <div class="rooms">
+    <div class="room"><b>はじめにお読みください</b><span>まず最初に読む部屋です。使い方とルール</span></div>
+    <div class="room"><b>お知らせ</b><span>セミナーなど、大事な連絡</span></div>
+    <div class="room"><b>毎朝の仮想通貨ニュース</b><span>毎朝10時にニュースが届きます（読むだけ）</span></div>
+    <div class="room"><b>資産になる無料の抽選情報</b><span>ロレックス・ポケカ・IPOなど、項目ごとの部屋に新しい抽選が届きます（読むだけ）</span></div>
+    <div class="room"><b>開催スケジュール</b><span>Zoomや説明会の日時とURL</span></div>
+    <div class="room"><b>質問コーナー</b><span>みんなに見えてもいい質問はここへ</span></div>
+    <div class="room"><b>個別相談の窓口</b><span>人に見られたくない相談はここから</span></div>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="card step">
+  <div class="step-head"><span class="num">STEP 5</span><h2>通知をオンにする</h2></div>
+  <p>お知らせを見逃さないように、スマホの通知をオンにしておきましょう。</p>
+  <ol class="do">
+    <li>スマホの <strong>「設定」</strong> を開きます</li>
+    <li><strong>「通知」</strong> → <strong>「Discord」</strong> を選びます</li>
+    <li><strong>「通知を許可」</strong> をオンにします</li>
+  </ol>
+  <p class="note">アプリを初めて開いたときに「通知を許可しますか？」と出たら、「許可」を押せば完了です。</p>
+</section>
+
+<section class="card step">
+  <div class="step-head"><span class="num">使い方</span><h2>Zoomの説明会に参加するとき</h2></div>
+  <ol class="do">
+    <li>部屋の一覧のいちばん上にある <strong>「📅 イベント」</strong> を押します</li>
+    <li>参加したい予定の <strong>「興味あり」</strong> を押すと、始まる時間に通知が届きます</li>
+    <li>時間になったら、予定に書いてある <strong>ZoomのURL</strong> を押すだけです</li>
+  </ol>
+</section>
+
+<section class="card step">
+  <div class="step-head"><span class="num">使い方</span><h2>りょうに個別で相談するとき</h2></div>
+  <ol class="do">
+    <li><strong>「個別相談の窓口」</strong> の部屋を開きます</li>
+    <li>緑色の <strong>「相談する」</strong> ボタンを押します</li>
+    <li>あなたと運営だけが見られる部屋ができるので、そこに相談を書きます</li>
+  </ol>
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div style="border-left:4px solid #23a55a;padding-left:10px">
+      <b>個別相談の窓口</b><br>
+      <span style="color:#b5bac1;font-size:13px">人に見られたくない質問や相談は、下の「相談する」ボタンを押してください。</span>
+    </div>
+    <div class="fake-btn tap" style="background:#248046;width:9em">📩 相談する</div>
+  </div></div>
+</section>
+
+<section class="warn">
+  <h2>⚠ 詐欺にご注意ください</h2>
+  <p><strong style="color:inherit">運営が個人あてのメッセージ（DM）で、お金の送金や投資をすすめることはありません。</strong>「りょう」「運営」を名乗っていても、送金の話はすべて詐欺です。</p>
+  <p>知らない人からのDMを止めるには：サーバーの名前を押す → <b>「プライバシー設定」</b> → <b>「ダイレクトメッセージ」をオフ</b>。</p>
+</section>
+
+<section>
+  <h2 style="font-size:24px;margin-bottom:12px">こまったときは</h2>
+  <details><summary>確認のメールが届きません</summary><p>「迷惑メール」のフォルダを見てください。見つからないときは、アプリの中の「メールを再送信」を押します。</p></details>
+  <details><summary>パスワードを忘れました</summary><p>ログイン画面の「パスワードをお忘れですか？」を押すと、作り直すメールが届きます。</p></details>
+  <details><summary>画面が英語になっています</summary><p>右下の自分のアイコン → 歯車（設定） → 「Language（言語）」 → 「日本語」を選びます。</p></details>
+  <details><summary>りょう塾が見つかりません</summary><p>もう一度、STEP 3 の青いボタンを押してください。左はしのアイコンの中に、かえるのアイコンが増えていれば入れています。</p></details>
+</section>
+
+<footer>わからないことは、Discordの「質問コーナー」に気軽に書いてください。</footer>
+
+</div>
+
+<script>
+document.getElementById('copy-btn').addEventListener('click', async function () {
+  var btn = this, text = document.getElementById('invite-url').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'コピーしました';
+  } catch (e) {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('invite-url'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = '長押しでコピー';
+  }
+  setTimeout(function () { btn.textContent = 'コピー'; }, 2500);
+});
+</script>
+
+</body>
+</html>
